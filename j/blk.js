@@ -101,7 +101,7 @@ function frame(t){
   const sy=1.42+36*.078;stolen.position.set(ln(0,1.72,tk),sy+.35*sin(PI*tk)+ln(0,-.38,tk),ln(.05,.35,tk));stolen.visible=tk>0;colm[36].visible=tk<=0&&n>36;
   const e=ss(cc('s4',1),cc('s4',2)+.2,t),z=1;cam([ln(2.2,4.2,e)+ck*.06*sin(t*60),ln(3.4,5.4,e),ln(15.5,9.2,e)],[ln(0,.95,e),ln(3.3,4.35,e),0],ln(38,34,e))}
  else if(s=='s6'){only(mt);bgp.material.map=SK.high;sun([14,13,9],2.0,0xfff0dc,20);St.S.environmentIntensity=.30;const gu=ss(0,cc('s6',2)-b0,q),Ht=NM*.088;tm.forEach((m,i)=>m.visible=i<NM*gu);cap_.position.set(0,.55+Ht*gu,5);cap_.visible=t>cc('s6',2)-.1;const e=ss(cc('s6',2)-.3,cc('s6',2)+.5,t);const yy=ln(3,.6+Ht,gu);cam(mix3([5.5,ln(4,17,gu),ln(19,29,gu)],[2.2,Ht+1.6,9.6],e),mix3([0,ln(3,12,gu),2],[0,Ht+.35,5],e),38);sn.forEach(o=>{const d=o.userData;o.position.set(d.x+sin(t*d.s+d.y*9)*.5,((d.y*30-t*2.2*d.s)%30+30)%30,5+d.z);})}
- else{only(room);const nt=s=='s1'||s=='s7';bgp.material.map=SK.night;sun([3.2,6.5,5.2],s=='s3'?2.0:1.75,s=='s3'?0xffb890:0xbfd2ff,5);St.S.environmentIntensity=.38;
+ else{only(room);const nt=s=='s1'||s=='s7';bgp.material.map=SK.night;sun([3.2,6.5,5.2],s=='s3'?2.7:1.9,s=='s3'?0xffb890:0xbfd2ff,5);St.S.environmentIntensity=.38;
   const c1=cc('s1',1),c3=cc('s1',3),c4=cc('s1',4);let N9=0,yT=.86;first.visible=t>c1&&s=='s1'||s!='s1';const f1=plop(t,c1+.05,2.6,.86);first.position.y=s=='s1'?(f1??2.6):.86;
   st9.forEach((m,i)=>{const y1=.93+i*.078,p=s=='s1'?plop(t,c3+.05+i*.115,3.6,y1):y1;m.visible=p!=null;if(p!=null)m.position.y=p});
   const base=.93+9*.078;
@@ -110,7 +110,7 @@ function frame(t){
   const dy=lift*.62-press*.17;[...st9,...st100].forEach(m=>{m.position.y+=dy;});if(s!='s1'){first.position.y=.86-press*.12}
   fr.visible=s!='s1';const fk=s=='s2'?back((t-cf-.05)/.35):1;fr.scale.set(1,max(.001,t<cf&&s=='s2'?0:fk),1);fr.visible=fr.visible&&!(s=='s2'&&t<cf);
   ac.visible=pipe.visible=s=='s3'&&t>cc('s3',5)-.05;const ak=s=='s3'?back((t-cc('s3',5))/.35):1;ac.position.set(-2.0-(1-ak)*2,1.45,.9);pipe.scale.x=max(.01,ak);const cool=s=='s3'&&t>cc('s3',5)+.5;snowP.forEach(o=>{const d=o.userData;o.visible=cool;const v=((t*.8+d.a)%1);o.position.set(-.30+v*.75+(d.b-.5)*.4*v,1.05-.12*v+(d.c-.5)*.25*v,-.2-.55*v)});
-  th.visible=0&&s=='s3'&&t>cc('s3',1)&&t<cc('s3',5);if(th.visible){const k=back((t-cc('s3',1))/.3);th.scale.setScalar(max(.01,k)*1.15);const m=ss(cc('s3',2)-.6,cc('s3',5),t);mer.scale.y=.15+.95*m;mer.position.y=mer.scale.y/2}
+  th.visible=false&&s=='s3'&&t>cc('s3',1)&&t<cc('s3',5);if(th.visible){const k=back((t-cc('s3',1))/.3);th.scale.setScalar(max(.01,k)*1.15);const m=ss(cc('s3',2)-.6,cc('s3',5),t);mer.scale.y=.15+.95*m;mer.position.y=mer.scale.y/2}
   const hot=s=='s3'?ss(cc('s3',1),cc('s3',5),t)*(1-ss(cc('s3',5)+.4,cc('s3',5)+.9,t)):0;St.K.color.lerpColors(new T.Color(s=='s3'?0xffd8c0:0xbfd2ff),new T.Color(0xff5a2a),hot);lp.intensity=5+9*hot;lp.color.lerpColors(new T.Color(0xffb060),new T.Color(0xff4a1a),hot);
   let f='calm',sh=0;if(s=='s1'){f=t<c3+.7?'cold':t<c4?'calm':'happy';sh=t<c3+.7?1:0}else if(s=='s2'){f=press>.25?'squish':t<c2+.4?'calm':lift>.5?'smirk':'calm'}else if(s=='s3')f=t<cc('s3',1)?'calm':t<cc('s3',5)+.55?'hot':'happy';else f=t<cc('s7',2)?'happy':t<cc('s7',3)?'sleep':'wide';face(f);
   hd.position.set(sh*.012*sin(t*55),.93-press*.10,-.80);{const yw=s=='s1'?.62*ss(c3,c4+.4,t):s=='s7'?0:s=='s3'?ln(.80,.05,ss(cc('s3',5)-.15,cc('s3',5)+.45,t)):.80;hd.rotation.set(-.42+.14*(yw/.8)+.10*press,yw+sh*.05*sin(t*38),0)};hd.scale.set(.265*(1+.10*press),.265*(1-.16*press),.265);
