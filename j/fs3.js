@@ -23,7 +23,7 @@ export const cap=(r,l,m,p,rt)=>mesh(new T.CapsuleGeometry(r,l,12,24),m,p,rt);
 export const tube=(P,r,m,n=60,taper)=>{const c=new T.CatmullRomCurve3(P.map(p=>new T.Vector3(...p)));const g=new T.TubeGeometry(c,n,r,18,false);if(taper){const a=g.attributes.position,q=new T.Vector3();for(let i=0;i<=n;i++){const u=i/n,ct=c.getPointAt(u),k=taper(u);for(let j=0;j<=18;j++){const id=i*19+j;q.fromBufferAttribute(a,id).sub(ct).multiplyScalar(k).add(ct);a.setXYZ(id,q.x,q.y,q.z)}}g.computeVertexNormals()}return mesh(g,m)};
 export const grp=(...o)=>{const g=new T.Group();o.forEach(x=>x&&g.add(x));return g};
 export function stage(W,H,o={}){
-  const R=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});R.setPixelRatio(1);R.setSize(W,H,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=o.exp??1.0;
+  const R=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});R.setPixelRatio(1);R.setSize(W,H,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=o.exp??1.12;
   const S=new T.Scene(),pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.03).texture;S.environmentIntensity=o.env??.55;
   const C=new T.PerspectiveCamera(o.fov??28,W/H,.1,200);C.position.set(0,1.6,9);C.lookAt(0,1.2,0);
   const K=new T.DirectionalLight(o.kc??0xfff1dc,o.key??2.6);K.position.set(...(o.kp??[4,7,6]));K.castShadow=true;K.shadow.mapSize.set(4096,4096);const s=o.sh??7;Object.assign(K.shadow.camera,{left:-s,right:s,top:s,bottom:-s,near:.5,far:40});K.shadow.radius=6;K.shadow.blurSamples=16;K.shadow.bias=-.0004;K.shadow.normalBias=.02;S.add(K,K.target);
@@ -43,7 +43,7 @@ export function toy(o={}){
   const hg=new T.SphereGeometry(1,96,72),a=hg.attributes.position;for(let i=0;i<a.count;i++){let x=a.getX(i),y=a.getY(i),z=a.getZ(i);const j=max(0,-y);x*=R[0]*(1+.05*j-.10*max(0,-y-.55));y*=R[1]*(y<0?.96:1);z*=R[2];a.setXYZ(i,x,y,z)}hg.computeVertexNormals();Hd.add(mesh(hg,sk));
   [-1,1].forEach(k=>{Hd.add(sph(.2,sk,[k*1.0,-.08,-.02],[.55,1,.8]),sph(.11,M(new T.Color(o.skin??0xf6c09a).multiplyScalar(.78)),[k*1.07,-.08,.05],[.4,1,.8]))});
   if(o.nose=='long')Hd.add(tube([[0,-.02,.9],[0,-.02,1.25],[0,-.22,1.62],[0,-.42,1.66]],.17,sk,40,u=>1-.55*u),sph(.07,sk,[.08,-.05,1.42]));else Hd.add(sph(.115,M(new T.Color(o.skin??0xf6c09a).lerp(new T.Color(0xff8a6a),.25),{roughness:.4}),[0,-.10,.98],[1,.85,.8]));
-  const blush=new T.MeshPhysicalMaterial({color:0xff7a66,transparent:true,opacity:o.blush??.38,roughness:.6,depthWrite:false});[-1,1].forEach(k=>{const m=new T.Mesh(onHead(ell(.17,.11,k*.56,-.26),R,.012),blush);Hd.add(m)});
+  const blush=new T.MeshPhysicalMaterial({color:0xff7a66,transparent:true,opacity:o.blush??.38,roughness:.6,depthWrite:false});[-1,1].forEach(k=>{const g=new T.RingGeometry(.001,1,40,8),a=g.attributes.position;for(let i=0;i<a.count;i++){const x=k*.57+a.getX(i)*.17,y=-.25+a.getY(i)*.11,q=1-(x/R[0])**2-(y/R[1])**2;a.setXYZ(i,x,y,sqrt(max(q,.02))*R[2]+.02)}g.computeVertexNormals();Hd.add(new T.Mesh(g,blush))});
   // глаза
   const big=o.eye??({scream:1.15,cry:1.12,shock:1.35,rage:1.05,smile:1,sad:1.1,smirk:1,happy:1}[md]??1),ey=.13;
   if(md=='happy'||o.closed)[-1,1].forEach(k=>Hd.add(tube([[k*.38-.17,ey-.04,.885],[k*.38,ey+.12,.93],[k*.38+.17,ey-.04,.885]],.035,ik,24)));
