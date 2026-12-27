@@ -22,12 +22,12 @@ export const cyl=(a,b,h,m,p,r,n=48)=>mesh(new T.CylinderGeometry(a,b,h,n),m,p,r)
 export const cap=(r,l,m,p,rt)=>mesh(new T.CapsuleGeometry(r,l,12,24),m,p,rt);
 export const tube=(P,r,m,n=60,taper)=>{const c=new T.CatmullRomCurve3(P.map(p=>new T.Vector3(...p)));const g=new T.TubeGeometry(c,n,r,18,false);if(taper){const a=g.attributes.position,q=new T.Vector3();for(let i=0;i<=n;i++){const u=i/n,ct=c.getPointAt(u),k=taper(u);for(let j=0;j<=18;j++){const id=i*19+j;q.fromBufferAttribute(a,id).sub(ct).multiplyScalar(k).add(ct);a.setXYZ(id,q.x,q.y,q.z)}}g.computeVertexNormals()}return mesh(g,m)};
 export const grp=(...o)=>{const g=new T.Group();o.forEach(x=>x&&g.add(x));return g};
-export function stage(W,H,o={}){
+export function stage(W,H,o={}){const X3=window.X3||{};if(X3.sc){W=Math.round(W*X3.sc);H=Math.round(H*X3.sc)}
   const R=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});R.setPixelRatio(1);R.setSize(W,H,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=o.exp??1.12;
   const S=new T.Scene(),pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.03).texture;S.environmentIntensity=o.env??.55;
   const C=new T.PerspectiveCamera(o.fov??28,W/H,.1,200);C.position.set(0,1.6,9);C.lookAt(0,1.2,0);
-  const K=new T.DirectionalLight(o.kc??0xfff1dc,o.key??2.6);K.position.set(...(o.kp??[4,7,6]));K.castShadow=true;K.shadow.mapSize.set(4096,4096);const s=o.sh??7;Object.assign(K.shadow.camera,{left:-s,right:s,top:s,bottom:-s,near:.5,far:40});K.shadow.radius=6;K.shadow.blurSamples=16;K.shadow.bias=-.0004;K.shadow.normalBias=.02;S.add(K,K.target);
-  const rt=new T.WebGLRenderTarget(W,H,{type:T.HalfFloatType,samples:4});const cp=new EffectComposer(R,rt);cp.addPass(new RenderPass(S,C));const ao=new GTAOPass(S,C,W,H);ao.updateGtaoMaterial({radius:o.aor??.45,distanceExponent:1.4,thickness:1.2,scale:1.25,samples:16});ao.blendIntensity=o.ao??.9;cp.addPass(ao);const bl=new UnrealBloomPass(new T.Vector2(W,H),o.bloom??.12,.5,.92);cp.addPass(bl);cp.addPass(new OutputPass());cp.addPass(new SMAAPass(W,H));
+  const K=new T.DirectionalLight(o.kc??0xfff1dc,o.key??2.6);K.position.set(...(o.kp??[4,7,6]));K.castShadow=true;K.shadow.mapSize.set(X3.sm??4096,X3.sm??4096);const s=o.sh??7;Object.assign(K.shadow.camera,{left:-s,right:s,top:s,bottom:-s,near:.5,far:40});K.shadow.radius=6;K.shadow.blurSamples=16;K.shadow.bias=-.0004;K.shadow.normalBias=.02;S.add(K,K.target);
+  const rt=new T.WebGLRenderTarget(W,H,{type:T.HalfFloatType,samples:X3.ms??4});const cp=new EffectComposer(R,rt);cp.addPass(new RenderPass(S,C));const ao=new GTAOPass(S,C,W,H);ao.updateGtaoMaterial({radius:o.aor??.45,distanceExponent:1.4,thickness:1.2,scale:1.25,samples:X3.as??16});ao.blendIntensity=o.ao??.9;if(!X3.noao)cp.addPass(ao);const bl=new UnrealBloomPass(new T.Vector2(W,H),o.bloom??.12,.5,.92);if(!X3.nobl)cp.addPass(bl);cp.addPass(new OutputPass());if(!X3.nosm)cp.addPass(new SMAAPass(W,H));
   return {R,S,C,K,cp,ao,bl,W,H,cv:R.domElement,draw(){cp.render()}};
 }
 // фон-градиент с лучами
@@ -88,3 +88,18 @@ export const show=c=>{document.body.innerHTML='';document.body.style.cssText='ma
 export function pic(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');f(g,w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
 export const paper=(w,h,f,o={})=>{const g=new T.PlaneGeometry(w,h,20,20),a=g.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i)/w,y=a.getY(i)/h;a.setZ(i,(o.curl??.12)*(x*x*2-y*.3))}g.computeVertexNormals();return mesh(g,M(0xffffff,{map:pic(512,512*h/w|0,f),roughness:.7,clearcoat:0,side:T.DoubleSide}))};
 export const smoke=(St,x,y,z,n,c,s,seed=1)=>{let r=seed;const R=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<n;i++)St.S.add(sph(s*(.4+.7*R()),M(c,{roughness:.9,clearcoat:0}),[x+(R()-.5)*s*3,y+(R()-.5)*s*2,z+(R()-.5)*s*2],1,20))};
+
+// ОБЩИЙ НАБОР ДЛЯ SHORTS: камера, небо, солнце, большие цифры, титры по слову
+export const rnd=s=>{let r=s;return()=>(r=(r*16807)%2147483647)/2147483647};
+export const mix3=(a,b,u)=>a.map((x,i)=>ln(x,b[i],u));
+export const grad=(...cs)=>pic(16,512,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));g.fillStyle=q;g.fillRect(0,0,w,h)});
+export function kit(St,Q,W,H){const C=St.C,B=Q.b;const bgp=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:0xffffff,toneMapped:false,depthWrite:false,fog:false}));bgp.renderOrder=-10;C.add(bgp);St.S.add(C);C.far=400;C.updateProjectionMatrix();
+ const ov=document.createElement('canvas');ov.width=W;ov.height=H;const g=ov.getContext('2d');
+ const K={ov,g,bgp,cc:(s,i)=>B[s][0]+(B[s][1][i]??B[s][2]),send:s=>B[s][0]+B[s][3],
+ cam(p,t,f=38){C.position.set(...p);C.lookAt(...t);if(C.fov!=f){C.fov=f;C.updateProjectionMatrix()}const z=300,h=2*z*Math.tan(f*PI/360);bgp.position.set(0,0,-z);bgp.scale.set(h*C.aspect*1.05,h*1.05,1)},
+ bg(t){if(bgp.material.map!==t){bgp.material.map=t;bgp.material.needsUpdate=true}},
+ sun(p,i,c,sh){St.K.position.set(...p);St.K.intensity=i;St.K.color.set(c);if(St.K.shadow.camera.right!=sh){Object.assign(St.K.shadow.camera,{left:-sh,right:sh,top:sh,bottom:-sh,far:sh*8+20});St.K.shadow.camera.updateProjectionMatrix()}},
+ plop(t,t0,y0,y1){const u=cl((t-t0)/.28);return u<=0?null:ln(y0,y1,u*u)-(u>=1?.05*Math.exp(-(t-t0-.28)*9)*cos((t-t0-.28)*26):0)},
+ big(z,k,y=330,c='#fff36a|#ffb01a',s=170){if(k>0){g.save();g.translate(W/2,y);g.scale(back(k),back(k));label(g,z,0,0,s,{c,maxw:980});g.restore()}},
+ begin(){St.draw();g.clearRect(0,0,W,H);g.drawImage(St.cv,0,0,W,H)},
+ cap(t,y=1395){const w=Q.w;let i=-1;for(let k=0;k<w.length;k++)if(t>=w[k][0]-.02)i=k;if(i<0||t>w[i][1]+.35)return;const k=min(1,(t-w[i][0])/.09);g.save();g.translate(W/2,y);const s=.86+.14*k;g.scale(s,s);label(g,w[i][2],0,0,104,{c:w[i][3]?'#ffe23a|#ffb01a':'#ffffff',maxw:960,lw:.28});g.restore()}};return K}

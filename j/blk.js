@@ -119,7 +119,7 @@ function frame(t){
   else if(s=='s2'){const e=ss(c2+.2,c2+1.5,t),z=ss(cb-.15,cb+.25,t)*(1-ss(cf-.1,cf+.4,t));let p=mix3([4.5,2.55,1.25],[7.6,3.3,4.9],e),a=mix3([0,1.08,-.25],[0,2.75,.1],e);p=mix3(p,[1.75,1.42,.02],z);a=mix3(a,[0,.88,-.70],z);const w=.03*press*(1-z);cam([p[0]+w*sin(t*70),p[1]+w*cos(t*63),p[2]],a,38)}
   else if(s=='s3'){const e=ss(cc('s3',5)-.15,cc('s3',5)+.45,t),z=ss(cc('s3',4)-.1,cc('s3',5),t);let p=mix3([2.9,1.75,.55],[1.95,1.45,.05],z),a=mix3([.1,1.18,-.62],[.05,1.14,-.92],z);p=mix3(p,[-.35,2.0,4.6],e);a=mix3(a,[-.55,1.15,0],e);cam(p,a,38)}
   else{const e=ss(0,1,u),z=ss(cc('s7',3)-.1,cc('s7',3)+.35,t);let p=mix3([.15,1.95,3.9],[.1,1.7,2.9],e),a=[0,1.02,-.45];p=mix3(p,[.25,1.45,1.15],z);a=mix3(a,[0,.97,-.8],z);cam(p,a,38)}}
- St.draw();g.clearRect(0,0,W,H);g.drawImage(St.cv,0,0);
+ St.draw();g.clearRect(0,0,W,H);g.drawImage(St.cv,0,0,W,H);
  // цифры
  const N_=l=='ru'?x=>x.replace(/,/g,' '):x=>x,num=(z,t0,y)=>big(N_(z),(t-t0)/.22,y);
  if(s=='s0')num('10,000',cc('s0',0)+.15,330);if(s=='s1'){if(t>c1_()&&t<cc('s1',3))num('1',c1_()+.1,330);if(t>=cc('s1',3))num('10',cc('s1',3)+.9,330)}if(s=='s2'&&t<cc('s2',2))num('100',B.s2[0]+.15,330);if(s=='s4'&&t<cc('s4',2))num('1,000',B.s4[0]+.1,330);if(s=='s5'&&t<cc('s5',3))num('10,000',B.s5[0]+.1,330);if(s=='s6'&&t>cc('s6',1)&&t<cc('s6',2)+.2)num('440,000',cc('s6',1)+.15,330);
